@@ -1,0 +1,41 @@
+﻿@using ASP_HW1.Models.Entities
+@using ASP_HW1.Controllers
+@{
+    var products = ProductController.products;
+}
+
+<h2>Edit Product</h2>
+
+@if (products == null || !products.Any())
+{
+    <p>No products available.</p>
+}
+else
+{
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+        @foreach (var item in products)
+        {
+            <div style="border:1px solid #e0e0e0;border-radius:6px;padding:12px;width:280px;box-shadow:0 1px 2px rgba(0,0,0,0.04);">
+                <form asp-controller="Product" asp-action="EditProduct" method="post" style="display:flex;flex-direction:column;gap:8px;">
+                    <input type="hidden" name="id" value="@item.Id" />
+
+                    <div>
+                        <label style="display:block;font-weight:600;font-size:0.95rem;margin-bottom:4px;">Name</label>
+                        <input name="name" value="@item.Name" class="form-control" style="width:100%;padding:6px;" />
+                    </div>
+
+                    <div>
+                        <label style="display:block;font-weight:600;font-size:0.95rem;margin-bottom:4px;">Price</label>
+                        <input name="price" type="number" step="0.01" value="@item.Price" class="form-control" style="width:160px;padding:6px;" />
+                    </div>
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                        <div>
+                            <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        }
+    </div>
+}

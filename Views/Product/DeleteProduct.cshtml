@@ -1,0 +1,31 @@
+﻿@using ASP_HW1.Models.Entities
+@using ASP_HW1.Controllers
+@{
+    var products = ProductController.products;
+}
+
+<h2>Delete Product</h2>
+
+@if (products == null || !products.Any())
+{
+    <p>No products available.</p>
+}
+else
+{
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+        @foreach (var item in products)
+        {
+            <div style="border:1px solid #e0e0e0;border-radius:6px;padding:12px;width:220px;box-shadow:0 1px 2px rgba(0,0,0,0.04);">
+                <div style="font-weight:700;margin-bottom:6px;">@item.Name</div>
+                <div style="color:#6b7280;margin-bottom:6px;">Price: @item.Price</div>
+                <div style="font-size:0.85rem;color:#9ca3af;">Id: @item.Id</div>
+
+                <form asp-controller="Product" asp-action="DeleteProduct" method="post" style="margin-top:8px;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@item.Id" />
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </div>
+        }
+    </div>
+}

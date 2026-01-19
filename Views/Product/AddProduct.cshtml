@@ -1,0 +1,21 @@
+﻿@using ASP_HW1.Models.Entities
+@model Product
+
+<h2>Add Product</h2>
+
+<form asp-controller="Product" asp-action="AddProduct" method="post" class="mb-3">
+
+    <div style="margin-bottom:0.5rem;">
+        <label asp-for="Name" style="display:block;font-weight:600;margin-bottom:0.2rem;"></label>
+        <input asp-for="Name" id="Name" class="form-control" style="width:320px;padding:6px;" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div style="margin-bottom:0.5rem;">
+        <label asp-for="Price" style="display:block;font-weight:600;margin-bottom:0.2rem;"></label>
+        <input asp-for="Price" name="Price" class="form-control" style="width:160px;padding:6px;" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Product</button>
+</form>
